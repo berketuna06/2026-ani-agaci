@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>2026 Yılbaşı Anı Ağacımız</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #081326;
+      font-family: 'Pacifico', cursive;
+    }
+
+    /* Pixar Tarzı Gece Gökyüzü Sahnesi */
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(58, 108, 178, 0.42) 0%, rgba(16, 36, 74, 0.55) 45%, rgba(6, 14, 32, 1) 100%),
+        linear-gradient(180deg, #061024 0%, #0f254a 52%, #1d3c6a 78%, #b9d4ec 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* Yumuşak Ay Işığı & Bokeh */
+    .moon-glow {
+      position: absolute;
+      top: 4%;
+      right: 10%;
+      width: clamp(58px, 11vmin, 115px);
+      height: clamp(58px, 11vmin, 115px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffef2 0%, #fce8b2 55%, rgba(252, 224, 152, 0.12) 100%);
+      box-shadow:
+        0 0 35px 12px rgba(255, 240, 190, 0.45),
+        0 0 90px 35px rgba(145, 195, 255, 0.25);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .aurora {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 65% 28% at 25% 18%, rgba(72, 209, 178, 0.16), transparent 70%),
+        radial-gradient(ellipse 55% 24% at 75% 24%, rgba(255, 182, 193, 0.12), transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+      animation: auroraDrift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translateX(-2%) scale(1); opacity: 0.75; }
+      100% { transform: translateX(2%) scale(1.06); opacity: 1; }
+    }
+
+    /* Yerdeki Geniş Kar Tepeleri (Her ekran oranında zemini kaplar) */
+    .ground-snow {
+      position: absolute;
+      bottom: 0;
+      left: -10%;
+      width: 120%;
+      height: 22dvh;
+      min-height: 95px;
+      max-height: 200px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .snow-hill-back {
+      position: absolute;
+      bottom: 18%;
+      left: -5%;
+      width: 110%;
+      height: 100%;
+      border-radius: 50% 50% 0 0 / 70% 70% 0 0;
+      background: linear-gradient(180deg, #d7e9f7 0%, #a5c6e3 100%);
+      box-shadow: inset 0 12px 28px rgba(255, 255, 255, 0.8);
+    }
+
+    .snow-hill-front {
+      position: absolute;
+      bottom: -20%;
+      left: -5%;
+      width: 110%;
+      height: 105%;
+      border-radius: 50% 50% 0 0 / 55% 55% 0 0;
+      background: radial-gradient(ellipse at 50% 15%, #ffffff 0%, #e7f3fc 45%, #bdd6ec 100%);
+      box-shadow:
+        0 -8px 30px rgba(180, 220, 255, 0.35),
+        inset 0 16px 25px rgba(255, 255, 255, 0.95);
+    }
+
+    /* Üst Bilgi & Ses Kontrolü */
+    .top-bar {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .title-pill {
+      pointer-events: auto;
+      background: rgba(14, 30, 58, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 232, 179, 0.45);
+      color: #fff6df;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: clamp(0.85rem, 2.6vmin, 1.15rem);
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .progress-pill {
+      background: rgba(14, 30, 58, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 232, 179, 0.4);
+      color: #ffe8a3;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: clamp(0.78rem, 2.2vmin, 1rem);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .sound-btn {
+      width: clamp(38px, 6.2vmin, 46px);
+      height: clamp(38px, 6.2vmin, 46px);
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 232, 179, 0.55);
+      background: rgba(14, 30, 58, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fff6df;
+      font-size: clamp(1rem, 3vmin, 1.3rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .sound-btn:hover { transform: scale(1.08); background: rgba(24, 52, 94, 0.78); }
+    .sound-btn:active { transform: scale(0.95); }
+
+    /* Çam Ağacı SVG Kapsayıcı - Her cihazda tam ekran oturur */
+    .tree-stage {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-top: clamp(46px, 8dvh, 74px);
+      padding-bottom: max(6px, env(safe-area-inset-bottom));
+    }
+
+    #treeSvg {
+      width: 100%;
+      height: 100%;
+      max-width: min(98vw, 760px);
+      max-height: 94dvh;
+      overflow: visible;
+      filter: drop-shadow(0 18px 28px rgba(5, 16, 36, 0.45));
+    }
+
+    /* Peri Işıkları Yanıp Sönme */
+    .fairy-bulb {
+      animation: twinkle 2.4s ease-in-out infinite alternate;
+    }
+    .fairy-bulb:nth-child(2n) { animation-duration: 1.9s; animation-delay: 0.5s; }
+    .fairy-bulb:nth-child(3n) { animation-duration: 2.8s; animation-delay: 1.1s; }
+    .fairy-bulb:nth-child(4n) { animation-duration: 2.1s; animation-delay: 1.6s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.42; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* Etkileşimli Süsler & Yıldız */
+    .ornament-node {
+      cursor: pointer;
+    }
+
+    .ornament-sway {
+      transform-origin: 0 -20px;
+      animation: gentleSway 4.2s ease-in-out infinite alternate;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease;
+    }
+
+    .ornament-node:nth-of-type(odd) .ornament-sway {
+      animation-duration: 4.8s;
+      animation-delay: -1.4s;
+    }
+    .ornament-node:nth-of-type(3n) .ornament-sway {
+      animation-duration: 3.9s;
+      animation-delay: -2.2s;
+    }
+
+    @keyframes gentleSway {
+      0% { transform: rotate(-3deg); }
+      100% { transform: rotate(3deg); }
+    }
+
+    .ornament-node:hover .ornament-sway,
+    .ornament-node:focus-visible .ornament-sway {
+      animation-play-state: paused;
+      transform: scale(1.22);
+      filter: drop-shadow(0 0 14px rgba(255, 240, 175, 0.95));
+    }
+
+    .ornament-node.visited .ornament-halo {
+      opacity: 0.85 !important;
+    }
+
+    .ornament-halo {
+      opacity: 0.3;
+      transition: opacity 0.35s ease;
+      animation: haloPulse 2.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes haloPulse {
+      0% { opacity: 0.2; }
+      100% { opacity: 0.62; }
+    }
+
+    .ornament-label {
+      font-family: 'Pacifico', cursive;
+      font-size: 13.5px;
+      fill: #fffdf5;
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: rgba(8, 24, 18, 0.88);
+      stroke-width: 4px;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+
+    /* Tepedeki Özel Yıldız */
+    .star-node {
+      cursor: pointer;
+    }
+
+    .star-pulse {
+      transform-origin: 0 0;
+      animation: starBreath 2.6s ease-in-out infinite alternate;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+    }
+
+    @keyframes starBreath {
+      0% { transform: scale(0.96) rotate(-2deg); filter: drop-shadow(0 0 14px rgba(255, 215, 70, 0.8)); }
+      100% { transform: scale(1.07) rotate(2deg); filter: drop-shadow(0 0 28px rgba(255, 238, 140, 1)); }
+    }
+
+    .star-node:hover .star-pulse {
+      animation-play-state: paused;
+      transform: scale(1.22);
+      filter: drop-shadow(0 0 34px rgba(255, 245, 165, 1));
+    }
+
+    /* Kar Yağışı Canvas */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    /* Otomatik Ses Engeli İçin Yumuşak Karlı Açılış Ekranı */
+    .start-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at center, rgba(10, 25, 54, 0.65) 0%, rgba(5, 12, 28, 0.84) 100%);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: pointer;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .start-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .start-card {
+      padding: 10px;
+      border-radius: 28px;
+      background: repeating-linear-gradient(
+        135deg,
+        #d62828 0px,
+        #d62828 14px,
+        #ffffff 14px,
+        #ffffff 28px
+      );
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6), 0 0 35px rgba(255, 215, 130, 0.35);
+      max-width: 390px;
+      width: 100%;
+      animation: cardFloat 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes cardFloat {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-7px); }
+    }
+
+    .start-card-inner {
+      background: radial-gradient(circle at top, #eedac5 0%, #dfc0a0 100%);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      color: #111111;
+      box-shadow: inset 0 2px 10px rgba(90, 52, 24, 0.18);
+    }
+
+    .start-card-inner h1 {
+      font-size: clamp(1.55rem, 5.5vw, 2rem);
+      font-weight: 400;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .start-card-inner p {
+      font-size: clamp(0.95rem, 3.6vw, 1.12rem);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .start-btn {
+      display: inline-block;
+      border: 3px solid #ffffff;
+      background: linear-gradient(180deg, #e03131 0%, #b31919 100%);
+      color: #ffffff;
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1rem, 4vw, 1.25rem);
+      padding: 10px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(179, 25, 25, 0.45);
+      transition: transform 0.2s ease;
+    }
+
+    .start-btn:hover { transform: scale(1.06); }
+    .start-btn:active { transform: scale(0.96); }
+
+    /* ANILAR KART MODALI (Christmas Candy + Açık Kahve + Siyah Pacifico) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(5, 13, 28, 0.78);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(10px, 3vmin, 24px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.32s ease, visibility 0.32s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* Kart Dış Çerçevesi: Christmas Candy */
+    .candy-card-outer {
+      position: relative;
+      width: min(94vw, 540px);
+      max-height: 92dvh;
+      padding: clamp(10px, 2.2vmin, 15px);
+      border-radius: 30px;
+      background: repeating-linear-gradient(
+        135deg,
+        #d62828 0px,
+        #d62828 15px,
+        #fffafa 15px,
+        #fffafa 30px
+      );
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.65),
+        inset 0 3px 6px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 8px rgba(120, 12, 12, 0.35);
+      transform: scale(0.76) translateY(30px);
+      opacity: 0;
+      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-backdrop.open .candy-card-outer {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .candy-card-outer.star-special {
+      box-shadow:
+        0 26px 75px rgba(0, 0, 0, 0.72),
+        0 0 42px rgba(255, 215, 95, 0.55),
+        inset 0 3px 6px rgba(255, 255, 255, 0.75);
+    }
+
+    /* Kart İçi: Açık Kahve & Siyah Yazı */
+    .candy-card-inner {
+      background: radial-gradient(circle at top center, #edd8c2 0%, #e1c3a3 55%, #d6b18b 100%);
+      border-radius: 20px;
+      padding: clamp(14px, 3vmin, 24px);
+      color: #0d0d0d;
+      text-align: center;
+      overflow-y: auto;
+      max-height: calc(92dvh - 30px);
+      box-shadow: inset 0 3px 14px rgba(84, 48, 20, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(10px, 2vmin, 16px);
+      scrollbar-width: thin;
+      scrollbar-color: #b5885c transparent;
+    }
+
+    /* Resim Çerçevesi: Yine Christmas Candy! */
+    .photo-candy-frame {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(7px, 1.6vmin, 11px);
+      border-radius: 20px;
+      background: repeating-linear-gradient(
+        135deg,
+        #d62828 0px,
+        #d62828 11px,
+        #ffffff 11px,
+        #ffffff 22px
+      );
+      box-shadow:
+        0 10px 26px rgba(64, 34, 12, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.7);
+      max-width: 100%;
+    }
+
+    .photo-candy-frame img {
+      display: block;
+      max-width: 100%;
+      max-height: 44dvh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #c8a27c;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .photo-missing {
+      padding: 28px 20px;
+      background: #f4e5d3;
+      border-radius: 12px;
+      color: #222;
+      font-size: 0.95rem;
+    }
+
+    /* Tarih - Ay Başlığı */
+    .card-date {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.18rem, 4.2vw, 1.55rem);
+      color: #000000;
+      line-height: 1.3;
+      border-bottom: 2px dashed rgba(60, 32, 10, 0.28);
+      padding-bottom: 6px;
+      width: 100%;
+    }
+
+    /* El Yazısı Not */
+    .card-note {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1rem, 3.6vw, 1.26rem);
+      color: #0a0a0a;
+      line-height: 1.65;
+      padding: 0 4px;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    /* Geri Dön Butonu */
+    .back-btn {
+      margin-top: 4px;
+      border: 3px solid #ffffff;
+      background: linear-gradient(180deg, #d62828 0%, #a51818 100%);
+      color: #ffffff;
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(0.95rem, 3.4vw, 1.15rem);
+      padding: 8px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 7px 18px rgba(155, 22, 22, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .back-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 10px 24px rgba(155, 22, 22, 0.55);
+    }
+
+    .back-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Yatay (Landscape) Küçük Telefon Ekranları İçin Sıkı Düzen */
+    @media (max-height: 520px) {
+      .photo-candy-frame img {
+        max-height: 36dvh;
+      }
+      .candy-card-inner {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+      .card-date { font-size: 1.05rem; }
+      .card-note { font-size: 0.92rem; line-height: 1.45; }
+      .back-btn { padding: 5px 22px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="aurora"></div>
+    <div class="moon-glow"></div>
+
+    <!-- Üst Bar -->
+    <div class="top-bar">
+      <div class="title-pill">2026 Anı Ağacımız</div>
+      <div class="controls-right">
+        <div class="progress-pill" id="progressPill">0 / 13</div>
+        <button class="sound-btn" id="soundToggle" aria-label="Sesi Aç/Kapat" title="Sesi Aç/Kapat">🔊</button>
+      </div>
+    </div>
+
+    <!-- Zemin Kar Tepeleri -->
+    <div class="ground-snow">
+      <div class="snow-hill-back"></div>
+      <div class="snow-hill-front"></div>
+    </div>
+
+    <!-- Pixar Tarzı 3D Gölgeli Çam Ağacı + 12 Farklı Süs + Tepede Yıldız + Yer Süsleri -->
+    <div class="tree-stage">
+      <svg id="treeSvg" viewBox="0 0 600 840" preserveAspectRatio="xMidYMax meet" role="img" aria-label="2026 Yılbaşı Anı Ağacı">
+        <defs>
+          <!-- Ağaç Katmanları İçin Pixar Sıcak-Derin Yeşil Gradyanlar -->
+          <radialGradient id="pineDeep" cx="42%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#3fa35b" />
+            <stop offset="48%" stop-color="#1d6f3c" />
+            <stop offset="85%" stop-color="#104425" />
+            <stop offset="100%" stop-color="#092917" />
+          </radialGradient>
+
+          <radialGradient id="pineMid" cx="45%" cy="25%" r="70%">
+            <stop offset="0%" stop-color="#52b969" />
+            <stop offset="45%" stop-color="#248046" />
+            <stop offset="85%" stop-color="#134e2a" />
+            <stop offset="100%" stop-color="#0a2f1a" />
+          </radialGradient>
+
+          <radialGradient id="pineBright" cx="46%" cy="22%" r="68%">
+            <stop offset="0%" stop-color="#66cc78" />
+            <stop offset="48%" stop-color="#2c8f4f" />
+            <stop offset="88%" stop-color="#155730" />
+            <stop offset="100%" stop-color="#0c341d" />
+          </radialGradient>
+
+          <!-- Ağaç Gövdesi -->
+          <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#3b2010" />
+            <stop offset="38%" stop-color="#7c4b27" />
+            <stop offset="68%" stop-color="#593218" />
+            <stop offset="100%" stop-color="#2c170b" />
+          </linearGradient>
+
+          <!-- Dal Üstü Yumuşak Kar -->
+          <linearGradient id="snowCap" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="70%" stop-color="#e4f2ff" />
+            <stop offset="100%" stop-color="#b9d6ef" />
+          </linearGradient>
+
+          <!-- Tepedeki Altın Yıldız Gradyanı -->
+          <radialGradient id="goldStar" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#fffce0" />
+            <stop offset="35%" stop-color="#ffe066" />
+            <stop offset="72%" stop-color="#f5a623" />
+            <stop offset="100%" stop-color="#b86b08" />
+          </radialGradient>
+
+          <!-- Süsler İçin 3D Parlak Gradyanlar -->
+          <radialGradient id="orbRed" cx="34%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#ff9a9a" />
+            <stop offset="35%" stop-color="#e63946" />
+            <stop offset="80%" stop-color="#9b111e" />
+            <stop offset="100%" stop-color="#5c0811" />
+          </radialGradient>
+
+          <radialGradient id="orbHeart" cx="34%" cy="28%" r="68%">
+            <stop offset="0%" stop-color="#ffc2d4" />
+            <stop offset="35%" stop-color="#ff477e" />
+            <stop offset="82%" stop-color="#b5174b" />
+            <stop offset="100%" stop-color="#6b0a2a" />
+          </radialGradient>
+
+          <radialGradient id="orbEmerald" cx="34%" cy="28%" r="70%">
+            <stop offset="0%" stop-color="#a8ffdb" />
+            <stop offset="38%" stop-color="#2ec4b6" />
+            <stop offset="82%" stop-color="#0b6e68" />
+            <stop offset="100%" stop-color="#063d3a" />
+          </radialGradient>
+
+          <radialGradient id="orbGold" cx="35%" cy="28%" r="68%">
+            <stop offset="0%" stop-color="#fff6bd" />
+            <stop offset="40%" stop-color="#f7c948" />
+            <stop offset="82%" stop-color="#c48112" />
+            <stop offset="100%" stop-color="#784905" />
+          </radialGradient>
+
+          <radialGradient id="orbSun" cx="40%" cy="35%" r="68%">
+            <stop offset="0%" stop-color="#fff8c4" />
+            <stop offset="42%" stop-color="#ffb703" />
+            <stop offset="85%" stop-color="#fb8500" />
+            <stop offset="100%" stop-color="#9e4800" />
+          </radialGradient>
+
+          <radialGradient id="orbTurquoise" cx="34%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#c2f8ff" />
+            <stop offset="38%" stop-color="#0096c7" />
+            <stop offset="82%" stop-color="#023e8a" />
+            <stop offset="100%" stop-color="#031d4a" />
+          </radialGradient>
+
+          <radialGradient id="orbGinger" cx="35%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#e3a668" />
+            <stop offset="55%" stop-color="#b86b32" />
+            <stop offset="100%" stop-color="#6e3813" />
+          </radialGradient>
+
+          <radialGradient id="orbSnowman" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="65%" stop-color="#dceefb" />
+            <stop offset="100%" stop-color="#9ec3e2" />
+          </radialGradient>
+
+          <radialGradient id="orbPinkCrystal" cx="35%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#fff0f8" />
+            <stop offset="36%" stop-color="#f79ad3" />
+            <stop offset="76%" stop-color="#a855c9" />
+            <stop offset="100%" stop-color="#5a217a" />
+          </radialGradient>
+
+          <radialGradient id="orbIce" cx="36%" cy="28%" r="70%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="38%" stop-color="#90e0ef" />
+            <stop offset="80%" stop-color="#0077b6" />
+            <stop offset="100%" stop-color="#023e6b" />
+          </radialGradient>
+
+          <radialGradient id="warmHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(255, 240, 175, 0.9)" />
+            <stop offset="55%" stop-color="rgba(255, 215, 110, 0.35)" />
+            <stop offset="100%" stop-color="rgba(255, 215, 110, 0)" />
+          </radialGradient>
+
+          <radialGradient id="treeShadow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(28, 58, 96, 0.45)" />
+            <stop offset="65%" stop-color="rgba(28, 58, 96, 0.16)" />
+            <stop offset="100%" stop-color="rgba(28, 58, 96, 0)" />
+          </radialGradient>
+
+          <filter id="softGlow" x="-35%" y="-35%" width="170%" height="170%">
+            <feGaussianBlur stdDeviation="5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <pattern id="candyStripeSvg" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="12" fill="#e63946" />
+            <rect x="6" width="6" height="12" fill="#ffffff" />
+          </pattern>
+        </defs>
+
+        <!-- Gökyüzündeki Parlak Yıldızcıklar -->
+        <g opacity="0.85">
+          <circle cx="66" cy="94" r="2.4" fill="#fff8d6" class="fairy-bulb" />
+          <circle cx="132" cy="52" r="1.8" fill="#ffffff" class="fairy-bulb" />
+          <circle cx="195" cy="108" r="2.1" fill="#ffe8a3" class="fairy-bulb" />
+          <circle cx="436" cy="72" r="2.3" fill="#ffffff" class="fairy-bulb" />
+          <circle cx="520" cy="136" r="2.6" fill="#fff4c4" class="fairy-bulb" />
+          <circle cx="54" cy="240" r="1.9" fill="#d9eeff" class="fairy-bulb" />
+          <circle cx="546" cy="264" r="2.1" fill="#fff6d4" class="fairy-bulb" />
+        </g>
+
+        <!-- Ağacın Kar Üstündeki Yumuşak Gölgesi -->
+        <ellipse cx="300" cy="744" rx="235" ry="38" fill="url(#treeShadow)" />
+
+        <!-- Ağaç Gövdesi -->
+        <path d="M270 670 L330 670 L340 746 Q300 758 260 746 Z" fill="url(#trunkGrad)" />
+
+        <!-- ÇAM AĞACI KATMANLARI (5 Dolgun Pixar Katmanı + Karlı Dal Uçları) -->
+        <!-- Katman 5 (En Alt) -->
+        <g>
+          <path d="M300 505 C215 535 110 615 48 678 C72 698 118 696 146 680 C168 708 228 712 264 692 C288 715 312 715 336 692 C372 712 432 708 454 680 C482 696 528 698 552 678 C490 615 385 535 300 505 Z" fill="url(#pineDeep)" />
+          <!-- Alt Dal Karları -->
+          <path d="M52 676 C75 688 106 685 128 672 C108 660 80 658 52 676 Z" fill="url(#snowCap)" opacity="0.92" />
+          <path d="M472 672 C494 685 525 688 548 676 C520 658 492 660 472 672 Z" fill="url(#snowCap)" opacity="0.92" />
+        </g>
+
+        <!-- Katman 4 -->
+        <g>
+          <path d="M300 400 C225 432 135 512 78 584 C106 606 154 602 184 584 C208 612 262 616 300 596 C338 616 392 612 416 584 C446 602 494 606 522 584 C465 512 375 432 300 400 Z" fill="url(#pineMid)" />
+          <path d="M84 582 C108 594 136 591 158 578 C138 566 109 567 84 582 Z" fill="url(#snowCap)" opacity="0.9" />
+          <path d="M442 578 C464 591 492 594 516 582 C491 567 462 566 442 578 Z" fill="url(#snowCap)" opacity="0.9" />
+        </g>
+
+        <!-- Katman 3 -->
+        <g>
+          <path d="M300 296 C235 328 164 402 118 478 C148 500 192 496 220 478 C246 502 276 506 300 490 C324 506 354 502 380 478 C408 496 452 500 482 478 C436 402 365 328 300 296 Z" fill="url(#pineDeep)" />
+          <path d="M124 476 C146 487 174 484 192 472 C174 461 146 462 124 476 Z" fill="url(#snowCap)" opacity="0.88" />
+          <path d="M408 472 C426 484 454 487 476 476 C454 462 426 461 408 472 Z" fill="url(#snowCap)" opacity="0.88" />
+        </g>
+
+        <!-- Katman 2 -->
+        <g>
+          <path d="M300 202 C248 232 192 296 158 370 C186 390 226 386 250 370 C272 390 328 390 350 370 C374 386 414 390 442 370 C408 296 352 232 300 202 Z" fill="url(#pineMid)" />
+          <path d="M164 368 C184 378 208 376 224 365 C207 355 184 356 164 368 Z" fill="url(#snowCap)" opacity="0.88" />
+          <path d="M376 365 C392 376 416 378 436 368 C416 356 393 355 376 365 Z" fill="url(#snowCap)" opacity="0.88" />
+        </g>
+
+        <!-- Katman 1 (Tepe) -->
+        <g>
+          <path d="M300 118 C264 150 226 206 202 266 C230 284 268 282 300 268 C332 282 370 284 398 266 C374 206 336 150 300 118 Z" fill="url(#pineBright)" />
+          <path d="M210 264 C228 273 250 271 264 261 C248 252 228 253 210 264 Z" fill="url(#snowCap)" opacity="0.88" />
+          <path d="M336 261 C350 271 372 273 390 264 C372 253 352 252 336 261 Z" fill="url(#snowCap)" opacity="0.88" />
+        </g>
+
+        <!-- Ağacı Saran Işık Kabloları & Sıcak Parlayan Peri Işıkları -->
+        <g fill="none" stroke="rgba(255, 224, 140, 0.45)" stroke-width="2.4" stroke-linecap="round">
+          <path d="M222 246 Q300 278 378 244" />
+          <path d="M174 352 Q300 396 426 350" />
+          <path d="M134 466 Q300 520 466 462" />
+          <path d="M92 574 Q300 638 508 570" />
+          <path d="M68 666 Q300 718 532 664" />
+        </g>
+
+        <!-- Peri Işıkları Ampulleri -->
+        <g filter="url(#softGlow)">
+          <circle cx="236" cy="252" r="4.5" fill="#ffe885" class="fairy-bulb" />
+          <circle cx="278" cy="264" r="4.2" fill="#ff9ebb" class="fairy-bulb" />
+          <circle cx="324" cy="263" r="4.5" fill="#ffe885" class="fairy-bulb" />
+          <circle cx="364" cy="250" r="4.2" fill="#9bf6ff" class="fairy-bulb" />
+
+          <circle cx="190" cy="360" r="4.5" fill="#ffe885" class="fairy-bulb" />
+          <circle cx="248" cy="376" r="4.5" fill="#ffd166" class="fairy-bulb" />
+          <circle cx="300" cy="382" r="4.8" fill="#ffadad" class="fairy-bulb" />
+          <circle cx="354" cy="375" r="4.5" fill="#ffe885" class="fairy-bulb" />
+          <circle cx="408" cy="358" r="4.5" fill="#a0c4ff" class="fairy-bulb" />
+
+          <circle cx="152" cy="474" r="4.6" fill="#ffd166" class="fairy-bulb" />
+          <circle cx="218" cy="494" r="4.5" fill="#ffadad" class="fairy-bulb" />
+          <circle cx="282" cy="502" r="4.8" fill="#ffe885" class="fairy-bulb" />
+          <circle cx="348" cy="498" r="4.6" fill="#9bf6ff" class="fairy-bulb" />
+          <circle cx="410" cy="485" r="4.5" fill="#ffe885" class="fairy-bulb" />
+          <circle cx="452" cy="468" r="4.4" fill="#ffadad" class="fairy-bulb" />
+
+          <circle cx="110" cy="582" r="4.6" fill="#ffe885" class="fairy-bulb" />
+          <circle cx="182" cy="604" r="4.6" fill="#9bf6ff" class="fairy-bulb" />
+          <circle cx="256" cy="616" r="4.8" fill="#ffd166" class="fairy-bulb" />
+          <circle cx="332" cy="616" r="4.8" fill="#ffadad" class="fairy-bulb" />
+          <circle cx="408" cy="604" r="4.6" fill="#ffe885" class="fairy-bulb" />
+          <circle cx="486" cy="580" r="4.6" fill="#ffd166" class="fairy-bulb" />
+
+          <circle cx="102" cy="675" r="4.6" fill="#ffadad" class="fairy-bulb" />
+          <circle cx="195" cy="692" r="4.8" fill="#ffe885" class="fairy-bulb" />
+          <circle cx="300" cy="698" r="5" fill="#ffd166" class="fairy-bulb" />
+          <circle cx="405" cy="692" r="4.8" fill="#9bf6ff" class="fairy-bulb" />
+          <circle cx="498" cy="674" r="4.6" fill="#ffe885" class="fairy-bulb" />
+        </g>
+
+        <!-- YERDEKİ YILBAŞI SÜSLERİ & HEDİYE PAKETLERİ -->
+        <!-- Sol Kırmızı Hediye Paketi -->
+        <g transform="translate(112, 720)">
+          <rect x="0" y="10" width="66" height="54" rx="8" fill="#d62828" />
+          <rect x="0" y="10" width="66" height="16" rx="5" fill="#e63946" />
+          <rect x="27" y="10" width="12" height="54" fill="#ffd166" />
+          <rect x="0" y="31" width="66" height="10" fill="#ffd166" />
+          <path d="M33 10 C22 -6 8 0 18 10 Z" fill="#ffd166" />
+          <path d="M33 10 C44 -6 58 0 48 10 Z" fill="#f4b942" />
+        </g>
+
+        <!-- Sol Altın Küçük Paket -->
+        <g transform="translate(188, 738)">
+          <rect x="0" y="8" width="48" height="40" rx="7" fill="#f4a261" />
+          <rect x="0" y="8" width="48" height="12" rx="4" fill="#f7b97e" />
+          <rect x="19" y="8" width="10" height="40" fill="#2a9d5c" />
+          <path d="M24 8 C16 -4 6 2 14 8 Z" fill="#2a9d5c" />
+          <path d="M24 8 C32 -4 42 2 34 8 Z" fill="#1e7a46" />
+        </g>
+
+        <!-- Sol Yerdeki Candy Cane & Kar Süsü -->
+        <g transform="translate(76, 748) rotate(-18)">
+          <path d="M0 34 L0 8 C0 -4 16 -4 16 8" fill="none" stroke="url(#candyStripeSvg)" stroke-width="8" stroke-linecap="round" />
+        </g>
+        <circle cx="248" cy="774" r="11" fill="url(#orbRed)" />
+        <circle cx="244" cy="770" r="3" fill="#ffffff" opacity="0.65" />
+
+        <!-- Sağ Yeşil Hediye Paketi -->
+        <g transform="translate(382, 722)">
+          <rect x="0" y="10" width="68" height="54" rx="8" fill="#1f8a52" />
+          <rect x="0" y="10" width="68" height="16" rx="5" fill="#2aa363" />
+          <rect x="28" y="10" width="12" height="54" fill="#e63946" />
+          <rect x="0" y="32" width="68" height="10" fill="#e63946" />
+          <path d="M34 10 C22 -6 8 0 18 10 Z" fill="#e63946" />
+          <path d="M34 10 C46 -6 60 0 50 10 Z" fill="#c1121f" />
+        </g>
+
+        <!-- Sağ Candy Çizgili Hediye Paketi -->
+        <g transform="translate(460, 740)">
+          <rect x="0" y="8" width="46" height="38" rx="7" fill="url(#candyStripeSvg)" />
+          <rect x="18" y="8" width="10" height="38" fill="#ffd166" />
+          <path d="M23 8 C15 -3 6 2 14 8 Z" fill="#ffd166" />
+          <path d="M23 8 C31 -3 40 2 32 8 Z" fill="#e9b44c" />
+        </g>
+
+        <!-- Sağ Yerdeki Parlak Altın Top & Candy Cane -->
+        <circle cx="360" cy="774" r="12" fill="url(#orbGold)" />
+        <circle cx="356" cy="769" r="3.2" fill="#ffffff" opacity="0.7" />
+        <g transform="translate(524, 750) rotate(22)">
+          <path d="M0 32 L0 8 C0 -4 -16 -4 -16 8" fill="none" stroke="url(#candyStripeSvg)" stroke-width="8" stroke-linecap="round" />
+        </g>
+
+        <!-- ========================================================== -->
+        <!-- 12 FARKLI YILBAŞI SÜSÜ (OCAK - ARALIK)                     -->
+        <!-- ========================================================== -->
+
+        <!-- 1. OCAK: Kar Taneli Parlak Kırmızı Yılbaşı Topu -->
+        <g class="ornament-node" data-id="ocak" transform="translate(256, 224)" tabindex="0" role="button" aria-label="Ocak Anısı">
+          <g class="ornament-sway">
+            <circle cx="0" cy="0" r="30" fill="url(#warmHalo)" class="ornament-halo" />
+            <rect x="-5" y="-25" width="10" height="7" rx="2" fill="#ffd166" />
+            <circle cx="0" cy="-27" r="3.5" fill="none" stroke="#ffd166" stroke-width="2" />
+            <circle cx="0" cy="0" r="21" fill="url(#orbRed)" />
+            <!-- Kar tanesi motifi -->
+            <g stroke="#fff5d6" stroke-width="1.8" stroke-linecap="round" opacity="0.92">
+              <line x1="0" y1="-10" x2="0" y2="10" />
+              <line x1="-10" y1="0" x2="10" y2="0" />
+              <line x1="-7" y1="-7" x2="7" y2="7" />
+              <line x1="7" y1="-7" x2="-7" y2="7" />
+            </g>
+            <ellipse cx="-7" cy="-8" rx="5.5" ry="3.2" transform="rotate(-35 -7 -8)" fill="#ffffff" opacity="0.58" />
+            <text x="0" y="36" class="ornament-label">Ocak</text>
+          </g>
+        </g>
+
+        <!-- 2. ŞUBAT: Parlak Yakut Kalp Süsü -->
+        <g class="ornament-node" data-id="subat" transform="translate(346, 228)" tabindex="0" role="button" aria-label="Şubat Anısı">
+          <g class="ornament-sway">
+            <circle cx="0" cy="0" r="30" fill="url(#warmHalo)" class="ornament-halo" />
+            <rect x="-4.5" y="-24" width="9" height="6" rx="2" fill="#ffd166" />
+            <circle cx="0" cy="-26" r="3.2" fill="none" stroke="#ffd166" stroke-width="2" />
+            <path d="M0 19 C-22 6 -25 -14 -11 -18 C-4 -20 0 -13 0 -10 C0 -13 4 -20 11 -18 C25 -14 22 6 0 19 Z" fill="url(#orbHeart)" stroke="#ffd6e0" stroke-width="1.2" />
+            <ellipse cx="-8" cy="-9" rx="4.5" ry="2.6" transform="rotate(-30 -8 -9)" fill="#ffffff" opacity="0.65" />
+            <text x="0" y="36" class="ornament-label">Şubat</text>
+          </g>
+        </g>
+
+        <!-- 3. MART: Zümrüt & Gümüş Yağmur Damlası Süsü -->
+        <g class="ornament-node" data-id="mart" transform="translate(212, 336)" tabindex="0" role="button" aria-label="Mart Anısı">
+          <g class="ornament-sway">
+            <circle cx="0" cy="0" r="31" fill="url(#warmHalo)" class="ornament-halo" />
+            <rect x="-5" y="-26" width="10" height="7" rx="2" fill="#e2e8f0" />
+            <circle cx="0" cy="-28" r="3.2" fill="none" stroke="#e2e8f0" stroke-width="2" />
+            <path d="M0 -20 C12 -8 20 2 18 11 C16 20 8 24 0 24 C-8 24 -16 20 -18 11 C-20 2 -12 -8 0 -20 Z" fill="url(#orbEmerald)" />
+            <path d="M-15 6 Q0 14 15 6" fill="none" stroke="#e6fffa" stroke-width="2" stroke-dasharray="3 3" />
+            <ellipse cx="-6" cy="2" rx="3.8" ry="6.5" transform="rotate(14 -6 2)" fill="#ffffff" opacity="0.52" />
+            <text x="0" y="40" class="ornament-label">Mart</text>
+          </g>
+        </g>
+
+        <!-- 4. NİSAN: Kırmızı Kurdeleli Altın Çan Süsü -->
+        <g class="ornament-node" data-id="nisan" transform="translate(300, 322)" tabindex="0" role="button" aria-label="Nisan Anısı">
+          <g class="ornament-sway">
+            <circle cx="0" cy="0" r="31" fill="url(#warmHalo)" class="ornament-halo" />
+            <circle cx="0" cy="-24" r="3.5" fill="none" stroke="#ffe58f" stroke-width="2" />
+            <path d="M0 -18 C-14 -18 -16 -2 -21 13 L21 13 C16 -2 14 -18 0 -18 Z" fill="url(#orbGold)" />
+            <ellipse cx="0" cy="13" rx="21" ry="4.5" fill="#d99416" />
+            <circle cx="0" cy="17" r="4.5" fill="#fff2b2" />
+            <!-- Kırmızı fiyonk -->
+            <path d="M0 -16 C-12 -24 -14 -10 -3 -13 Z" fill="#e63946" />
+            <path d="M0 -16 C12 -24 14 -10 3 -13 Z" fill="#c1121f" />
+            <circle cx="0" cy="-15" r="3" fill="#ff758f" />
+            <ellipse cx="-6" cy="-4" rx="3" ry="6.5" transform="rotate(16 -6 -4)" fill="#ffffff" opacity="0.55" />
+            <text x="0" y="38" class="ornament-label">Nisan</text>
+          </g>
+        </g>
+
+        <!-- 5. MAYIS: Parlak Güneş Madalyonu Süsü -->
+        <g class="ornament-node" data-id="mayis" transform="translate(388, 338)" tabindex="0" role="button" aria-label="Mayıs Anısı">
+          <g class="ornament-sway">
+            <circle cx="0" cy="0" r="32" fill="url(#warmHalo)" class="ornament-halo" />
+            <circle cx="0" cy="-26" r="3.2" fill="none" stroke="#ffe066" stroke-width="2" />
+            <!-- Güneş ışınları -->
+            <g fill="#ffb703">
+              <polygon points="0,-24 5,-14 -5,-14" />
+              <polygon points="0,24 5,14 -5,14" />
+              <polygon points="-24,0 -14,-5 -14,5" />
+              <polygon points="24,0 14,-5 14,5" />
+              <polygon points="-17,-17 -7,-13 -13,-7" />
+              <polygon points="17,-17 13,-7 7,-13" />
+              <polygon points="-17,17 -13,7 -7,13" />
+              <polygon points="17,17 7,13 13,7" />
+            </g>
+            <circle cx="0" cy="0" r="15.5" fill="url(#orbSun)" stroke="#fff3b0" stroke-width="1.5" />
+            <ellipse cx="-5" cy="-5" rx="4.5" ry="2.8" transform="rotate(-35 -5 -5)" fill="#ffffff" opacity="0.65" />
+            <text x="0" y="40" class="ornament-label">Mayıs</text>
+          </g>
+        </g>
+
+        <!-- 6. HAZİRAN: Turkuaz Çini Desenli İnci Top Süsü (Kütahya'ya özel!) -->
+        <g class="ornament-node" data-id="haziran" transform="translate(186, 456)" tabindex="0" role="button" aria-label="Haziran Anısı">
+          <g class="ornament-sway">
+            <circle cx="0" cy="0" r="32" fill="url(#warmHalo)" class="ornament-halo" />
+            <rect x="-5" y="-26" width="10" height="7" rx="2" fill="#ffd166" />
+            <circle cx="0" cy="-28" r="3.5" fill="none" stroke="#ffd166" stroke-width="2" />
+            <circle cx="0" cy="0" r="22" fill="url(#orbTurquoise)" />
+            <path d="M-21 0 Q-10 -9 0 0 T21 0" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.9" />
+            <path d="M-19 7 Q-9 0 0 7 T19 7" fill="none" stroke="#90e0ef" stroke-width="1.8" opacity="0.9" />
+            <circle cx="0" cy="-9" r="3.2" fill="#ffd166" />
+            <ellipse cx="-8" cy="-8" rx="5.5" ry="3" transform="rotate(-32 -8 -8)" fill="#ffffff" opacity="0.6" />
+            <text x="0" y="38" class="ornament-label">Haziran</text>
+          </g>
+        </g>
+
+        <!-- 7. TEMMUZ: Sevimli Zencefilli Kurabiye Adam Süsü -->
+        <g class="ornament-node" data-id="temmuz" transform="translate(302, 442)" tabindex="0" role="button" aria-label="Temmuz Anısı">
+          <g class="ornament-sway">
+            <circle cx="0" cy="0" r="32" fill="url(#warmHalo)" class="ornament-halo" />
+            <circle cx="0" cy="-25" r="3.2" fill="none" stroke="#ffd166" stroke-width="2" />
+            <!-- Kurabiye vücut -->
+            <circle cx="0" cy="-12" r="10.5" fill="url(#orbGinger)" stroke="#f6d5a9" stroke-width="1.2" />
+            <rect x="-18" y="-3" width="36" height="8.5" rx="4.2" fill="url(#orbGinger)" />
+            <rect x="-10" y="-3" width="20" height="20" rx="6" fill="url(#orbGinger)" />
+            <rect x="-10" y="10" width="8" height="14" rx="4" fill="url(#orbGinger)" />
+            <rect x="2" y="10" width="8" height="14" rx="4" fill="url(#orbGinger)" />
+            <!-- Şekerleme gözler, gülüş & düğmeler -->
+            <circle cx="-3.8" cy="-14" r="1.6" fill="#ffffff" />
+            <circle cx="3.8" cy="-14" r="1.6" fill="#ffffff" />
+            <path d="M-4 -9.5 Q0 -6.5 4 -9.5" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="0" cy="3" r="2.2" fill="#e63946" />
+            <circle cx="0" cy="10" r="2.2" fill="#2ec4b6" />
+            <text x="0" y="40" class="ornament-label">Temmuz</text>
+          </g>
+        </g>
+
+        <!-- 8. AĞUSTOS: Şapkalı Mini Kardan Adam Süsü -->
+        <g class="ornament-node" data-id="agustos" transform="translate(416, 458)" tabindex="0" role="button" aria-label="Ağustos Anısı">
+          <g class="ornament-sway">
+            <circle cx="0" cy="0" r="32" fill="url(#warmHalo)" class="ornament-halo" />
+            <circle cx="0" cy="-27" r="3.2" fill="none" stroke="#ffd166" stroke-width="2" />
+            <!-- Kardan adam gövde & kafa -->
+            <circle cx="0" cy="10" r="13.5" fill="url(#orbSnowman)" />
+            <circle cx="0" cy="-8" r="9.5" fill="url(#orbSnowman)" />
+            <!-- Atkı -->
+            <rect x="-10" y="-1" width="20" height="4.5" rx="2.2" fill="#e63946" />
+            <rect x="4" y="1" width="4.5" height="9" rx="2" fill="#e63946" />
+            <!-- Şapka -->
+            <rect x="-11" y="-17" width="22" height="3.5" rx="1.5" fill="#1d3557" />
+            <rect x="-7" y="-25" width="14" height="9" rx="2" fill="#1d3557" />
+            <rect x="-7" y="-19" width="14" height="2.4" fill="#e63946" />
+            <!-- Gözler & havuç burun -->
+            <circle cx="-3" cy="-10" r="1.4" fill="#1d3557" />
+            <circle cx="3" cy="-10" r="1.4" fill="#1d3557" />
+            <polygon points="0,-8 8,-6.5 0,-5" fill="#ff7b00" />
+            <circle cx="0" cy="8" r="1.5" fill="#1d3557" />
+            <circle cx="0" cy="14" r="1.5" fill="#1d3557" />
+            <text x="0" y="40" class="ornament-label">Ağustos</text>
+          </g>
+        </g>
+
+        <!-- 9. EYLÜL: Kurdeleli Yılbaşı Hediye Kutusu Süsü -->
+        <g class="ornament-node" data-id="eylul" transform="translate(142, 584)" tabindex="0" role="button" aria-label="Eylül Anısı">
+          <g class="ornament-sway">
+            <circle cx="0" cy="0" r="32" fill="url(#warmHalo)" class="ornament-halo" />
+            <circle cx="0" cy="-26" r="3.2" fill="none" stroke="#ffd166" stroke-width="2" />
+            <rect x="-18" y="-14" width="36" height="34" rx="6" fill="url(#orbRed)" />
+            <rect x="-20" y="-16" width="40" height="10" rx="4" fill="#ff4d5a" />
+            <rect x="-4.5" y="-16" width="9" height="36" fill="#ffd166" />
+            <rect x="-18" y="1" width="36" height="7" fill="#ffd166" />
+            <path d="M0 -16 C-12 -27 -18 -14 -4 -14 Z" fill="#ffd166" />
+            <path d="M0 -16 C12 -27 18 -14 4 -14 Z" fill="#f4b942" />
+            <text x="0" y="38" class="ornament-label">Eylül</text>
+          </g>
+        </g>
+
+        <!-- 10. EKİM: Şeker Çizgili Kış Eldiveni Süsü -->
+        <g class="ornament-node" data-id="ekim" transform="translate(248, 602)" tabindex="0" role="button" aria-label="Ekim Anısı">
+          <g class="ornament-sway">
+            <circle cx="0" cy="0" r="32" fill="url(#warmHalo)" class="ornament-halo" />
+            <circle cx="0" cy="-25" r="3.2" fill="none" stroke="#ffd166" stroke-width="2" />
+            <!-- Eldiven şekli -->
+            <path d="M-12 -14 L12 -14 L13 4 C13 17 4 22 -3 22 C-12 22 -16 15 -16 5 L-16 -2 C-22 -2 -24 5 -18 9 L-14 6 Z" fill="url(#candyStripeSvg)" stroke="#ffffff" stroke-width="1.5" />
+            <path d="M-14 -14 L14 -14 L14 -7 L-14 -7 Z" rx="4" fill="#ffffff" />
+            <rect x="-15" y="-16" width="30" height="8" rx="4" fill="#fffaf0" stroke="#e2e8f0" stroke-width="1" />
+            <text x="0" y="39" class="ornament-label">Ekim</text>
+          </g>
+        </g>
+
+        <!-- 11. KASIM: Pembe-Mor Gökyüzü Kristali Süsü -->
+        <g class="ornament-node" data-id="kasim" transform="translate(358, 598)" tabindex="0" role="button" aria-label="Kasım Anısı">
+          <g class="ornament-sway">
+            <circle cx="0" cy="0" r="32" fill="url(#warmHalo)" class="ornament-halo" />
+            <rect x="-4.5" y="-26" width="9" height="6" rx="2" fill="#fce7f3" />
+            <circle cx="0" cy="-28" r="3.2" fill="none" stroke="#fce7f3" stroke-width="2" />
+            <polygon points="0,-22 18,-3 0,24 -18,-3" fill="url(#orbPinkCrystal)" stroke="#ffe4f5" stroke-width="1.4" />
+            <polygon points="0,-22 7,-3 0,24 -7,-3" fill="#ffffff" opacity="0.26" />
+            <line x1="-18" y1="-3" x2="18" y2="-3" stroke="#ffffff" stroke-width="1.2" opacity="0.55" />
+            <text x="0" y="40" class="ornament-label">Kasım</text>
+          </g>
+        </g>
+
+        <!-- 12. ARALIK: Buz Mavisi Kar Küresi Süsü -->
+        <g class="ornament-node" data-id="aralik" transform="translate(462, 582)" tabindex="0" role="button" aria-label="Aralık Anısı">
+          <g class="ornament-sway">
+            <circle cx="0" cy="0" r="32" fill="url(#warmHalo)" class="ornament-halo" />
+            <circle cx="0" cy="-26" r="3.2" fill="none" stroke="#e0f2fe" stroke-width="2" />
+            <circle cx="0" cy="-2" r="20" fill="url(#orbIce)" stroke="#e0f7ff" stroke-width="1.6" />
+            <!-- Küre içi mini çam & kar -->
+            <path d="M-15 10 Q0 4 15 10 A19 19 0 0 1 -15 10 Z" fill="#ffffff" />
+            <polygon points="0,-9 -8,6 8,6" fill="#1b7a43" />
+            <circle cx="-7" cy="-8" r="1.8" fill="#ffffff" />
+            <circle cx="8" cy="-6" r="1.5" fill="#ffffff" />
+            <circle cx="4" cy="-12" r="1.3" fill="#ffffff" />
+            <!-- Alt taban -->
+            <rect x="-13" y="14" width="26" height="8" rx="3" fill="#b5172a" />
+            <ellipse cx="-7" cy="-10" rx="5" ry="2.8" transform="rotate(-35 -7 -10)" fill="#ffffff" opacity="0.65" />
+            <text x="0" y="39" class="ornament-label">Aralık</text>
+          </g>
+        </g>
+
+        <!-- ========================================================== -->
+        <!-- 13. TEPEDEKİ YILDIZ: YILIN FOTOĞRAFI                        -->
+        <!-- ========================================================== -->
+        <g class="star-node" data-id="yilin-fotosu" transform="translate(300, 96)" tabindex="0" role="button" aria-label="Yılın Fotoğrafı">
+          <g class="star-pulse">
+            <circle cx="0" cy="0" r="58" fill="url(#warmHalo)" opacity="0.85" />
+            <polygon
+              points="0,-46 13,-16 45,-14 20,7 28,39 0,21 -28,39 -20,7 -45,-14 -13,-16"
+              fill="url(#goldStar)"
+              stroke="#fffbe6"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+            <polygon
+              points="0,-24 6,-8 22,-7 10,3 14,19 0,10 -14,19 -10,3 -22,-7 -6,-8"
+              fill="#ffffff"
+              opacity="0.35"
+            />
+          </g>
+          <text x="0" y="-54" class="ornament-label" style="font-size: 14.5px; fill: #ffe885;">Yılın Fotoğrafı</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Kar Yağışı Canvas -->
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- Otomatik Ses Engeli Olursa Tek Dokunuşluk Açılış Perdesi -->
+  <div class="start-overlay" id="startOverlay">
+    <div class="start-card">
+      <div class="start-card-inner">
+        <h1>2026 Anı Ağacımız</h1>
+        <p>Her süsün içinde o aya ait anımız ve şarkımız saklı. En tepedeki yıldızı da unutma!</p>
+        <button class="start-btn" type="button" id="startBtn">Ağacı Işıklandır ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANILAR KARTI MODALI -->
+  <div class="modal-backdrop" id="memoryModal" role="dialog" aria-modal="true" aria-labelledby="cardDate">
+    <div class="candy-card-outer" id="candyCardOuter">
+      <div class="candy-card-inner">
+        <div class="photo-candy-frame" id="photoFrame">
+          <img id="cardPhoto" src="" alt="Anı fotoğrafı" />
+        </div>
+        <div class="card-date" id="cardDate"></div>
+        <div class="card-note" id="cardNote"></div>
+        <button class="back-btn" id="backBtn" type="button">Geri Dön</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SES DOSYALARI (HEPSİ LOOP) -->
+  <audio id="mainTheme" src="muzikler/ana-tema.mp3" loop preload="auto"></audio>
+  <audio id="memoryAudio" loop preload="auto"></audio>
+
+  <script>
+    // 12 Ay + Yılın Fotoğrafı Verileri
+    const MEMORIES = {
+      ocak: {
+        date: "06 / 01 / 2026 - Ocak",
+        note: "Yılın ilk ayından başlamıştı hayallerin için kütüphane yollarına düşüşümüz.",
+        imageBase: "resimler/ocak",
+        audio: "muzikler/ocak.mp3"
+      },
+      subat: {
+        date: "12 / 02 / 2026 - Şubat",
+        note: "Yanaklar, yanaklar ve yanaklar; Ponçik, yumuşak ve tatlı yanaklar...",
+        imageBase: "resimler/subat",
+        audio: "muzikler/subat.mp3"
+      },
+      mart: {
+        date: "28 / 03 / 2026 - Mart",
+        note: "Yağmurlar yağarken göklerde, aşk gizliydi bakışlarında.",
+        imageBase: "resimler/mart",
+        audio: "muzikler/mart.mp3"
+      },
+      nisan: {
+        date: "23 / 04 / 2026 - Nisan",
+        note: "Beraber gülmek, sarılmak mutluluğun bir kaç sırrından sadece bir kaçı.",
+        imageBase: "resimler/nisan",
+        audio: "muzikler/nisan.mp3"
+      },
+      mayis: {
+        date: "18 / 05 / 2026 - Mayıs",
+        note: "Sınava az zaman kalsa da gülmek sanki güneşin verdiği bir enerji gibi.",
+        imageBase: "resimler/mayis",
+        audio: "muzikler/mayis.mp3"
+      },
+      haziran: {
+        date: "26 / 06 / 2026 - Haziran",
+        note: "Beraber ilk şehir dışı yolculuğumuz. KÜTAHYA.",
+        imageBase: "resimler/haziran",
+        audio: "muzikler/haziran.mp3"
+      },
+      temmuz: {
+        date: "24 / 07 / 2026 - Temmuz",
+        note: "Senin kadar tatlı olmasa da tatlı bir waffle keyfi.",
+        imageBase: "resimler/temmuz",
+        audio: "muzikler/temmuz.mp3"
+      },
+      agustos: {
+        date: "23 / 08 / 2026 - Ağustos",
+        note: "Belki de bu yaz gezerken en eğlendiğimiz yerlerden biri burasıydı. Seni nasıl korkuttuğumu hatırlıyor musun aşkım?",
+        imageBase: "resimler/agustos",
+        audio: "muzikler/agustos.mp3"
+      },
+      eylul: {
+        date: "01 / 09 / 2026 - Eylül",
+        note: "Aylarca emek verdiğin hedeflerine ulaştığın gün.",
+        imageBase: "resimler/eylul",
+        audio: "muzikler/eylul.mp3"
+      },
+      ekim: {
+        date: "29 / 10 / 2026 - Ekim",
+        note: "Kütüphaneden dönerken otobüsün en güzel yerinde Ateş ve Su keyfi.",
+        imageBase: "resimler/ekim",
+        audio: "muzikler/ekim.mp3"
+      },
+      kasim: {
+        date: "23 / 11 / 2026 - Kasım",
+        note: "Bulutlar arasındaki pembelikler, sen ve ben.",
+        imageBase: "resimler/kasim",
+        audio: "muzikler/kasim.mp3"
+      },
+      aralik: {
+        date: "02 / 12 / 2026 - Aralık",
+        note: "Yılın ilk ve son karını beraber karşıladık.",
+        imageBase: "resimler/aralik",
+        audio: "muzikler/aralik.mp3"
+      },
+      "yilin-fotosu": {
+        date: "10 / 10 / 2026 - Yılın Fotoğrafı",
+        note: "Ve yılın en güzel fotoğrafı ödülünü bu fotoğraf kazanıyor. Bugüne kadar çektiğimiz en güzel fotoğraflardan biri. 2020 yılından itibaren her sene yıldan yıla büyüyerek 2026 yılına geldik. Nice mutlu yıllarımıza.",
+        imageBase: "resimler/yilin-fotosu",
+        audio: "muzikler/yilin-fotosu.mp3",
+        isStar: true
+      }
+    };
+
+    const mainTheme = document.getElementById("mainTheme");
+    const memoryAudio = document.getElementById("memoryAudio");
+    const startOverlay = document.getElementById("startOverlay");
+    const soundToggle = document.getElementById("soundToggle");
+    const progressPill = document.getElementById("progressPill");
+    const memoryModal = document.getElementById("memoryModal");
+    const candyCardOuter = document.getElementById("candyCardOuter");
+    const photoFrame = document.getElementById("photoFrame");
+    const cardPhoto = document.getElementById("cardPhoto");
+    const cardDate = document.getElementById("cardDate");
+    const cardNote = document.getElementById("cardNote");
+    const backBtn = document.getElementById("backBtn");
+
+    let isMuted = false;
+    let isModalOpen = false;
+    let hasStarted = false;
+    const visitedIds = new Set();
+
+    mainTheme.volume = 0.65;
+    memoryAudio.volume = 0.9;
+
+    // Açılışta otomatik oynatmayı dene; tarayıcı engellerse giriş kartı üzerinden başlat
+    function tryAutoplayMainTheme() {
+      const playPromise = mainTheme.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          hasStarted = true;
+          startOverlay.classList.add("hidden");
+        }).catch(() => {
+          // Tarayıcı kullanıcı etkileşimi bekliyor -> startOverlay görünür kalır
+        });
+      }
+    }
+
+    function startExperience() {
+      if (hasStarted) return;
+      hasStarted = true;
+      startOverlay.classList.add("hidden");
+      if (!isMuted && !isModalOpen) {
+        mainTheme.play().catch(() => {});
+      }
+    }
+
+    startOverlay.addEventListener("click", startExperience);
+    window.addEventListener("load", tryAutoplayMainTheme);
+
+    // Ses Aç / Kapat Kontrolü
+    soundToggle.addEventListener("click", () => {
+      isMuted = !isMuted;
+      soundToggle.textContent = isMuted ? "🔇" : "🔊";
+      if (isMuted) {
+        mainTheme.pause();
+        memoryAudio.pause();
+      } else {
+        hasStarted = true;
+        startOverlay.classList.add("hidden");
+        if (isModalOpen) {
+          memoryAudio.play().catch(() => {});
+        } else {
+          mainTheme.play().catch(() => {});
+        }
+      }
+    });
+
+    // Fotoğraf uzantısı .jpg / .JPG / .jpeg / .png esnek yükleme
+    const IMAGE_EXTS = [".jpg", ".JPG", ".jpeg", ".png"];
+    function loadPhotoWithFallback(imageBase, altText) {
+      let attempt = 0;
+      cardPhoto.style.display = "block";
+      const oldErr = photoFrame.querySelector(".photo-missing");
+      if (oldErr) oldErr.remove();
+
+      cardPhoto.alt = altText;
+      cardPhoto.onerror = () => {
+        attempt++;
+        if (attempt < IMAGE_EXTS.length) {
+          cardPhoto.src = imageBase + IMAGE_EXTS[attempt];
+        } else {
+          cardPhoto.style.display = "none";
+          const msg = document.createElement("div");
+          msg.className = "photo-missing";
+          msg.textContent = "Fotoğraf bulunamadı (" + imageBase + ".jpg)";
+          photoFrame.appendChild(msg);
+        }
+      };
+      cardPhoto.src = imageBase + IMAGE_EXTS[0];
+    }
+
+    // Süse veya Yıldıza Tıklandığında
+    function openMemory(id, triggerEl) {
+      const data = MEMORIES[id];
+      if (!data) return;
+
+      hasStarted = true;
+      startOverlay.classList.add("hidden");
+      isModalOpen = true;
+
+      // Ziyaret takibi
+      visitedIds.add(id);
+      if (triggerEl) triggerEl.classList.add("visited");
+      progressPill.textContent = visitedIds.size + " / 13";
+
+      // Kart içeriğini doldur
+      loadPhotoWithFallback(data.imageBase, data.date);
+      cardDate.textContent = data.date;
+      cardNote.textContent = data.note;
+      candyCardOuter.classList.toggle("star-special", Boolean(data.isStar));
+
+      // Ana temayı sustur, o anının müziğini loop'ta hemen başlat
+      mainTheme.pause();
+      memoryAudio.pause();
+      memoryAudio.src = data.audio;
+      memoryAudio.currentTime = 0;
+      memoryAudio.loop = true;
+      if (!isMuted) {
+        memoryAudio.play().catch(() => {});
+      }
+
+      // Kartı resimle ve müzikle eşzamanlı aç
+      memoryModal.classList.add("open");
+    }
+
+    // Geri Tuşuna Basıldığında
+    function closeMemory() {
+      if (!isModalOpen) return;
+      isModalOpen = false;
+      memoryModal.classList.remove("open");
+
+      // Resim müziğini kapat, ana sesi tekrar başlat
+      memoryAudio.pause();
+      memoryAudio.currentTime = 0;
+      if (!isMuted) {
+        mainTheme.play().catch(() => {});
+      }
+    }
+
+    // Tüm 12 süs + 1 yıldız tıklama olayları
+    document.querySelectorAll("[data-id]").forEach((node) => {
+      const id = node.getAttribute("data-id");
+      node.addEventListener("click", () => openMemory(id, node));
+      node.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openMemory(id, node);
+        }
+      });
+    });
+
+    backBtn.addEventListener("click", closeMemory);
+    memoryModal.addEventListener("click", (e) => {
+      if (e.target === memoryModal) closeMemory();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMemory();
+    });
+
+    // ==========================================================
+    // PİXAR TARZI ÇOK KATMANLI KAR YAĞIŞI SİSTEMİ
+    // ==========================================================
+    const canvas = document.getElementById("snowCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let flakes = [];
+
+    function resizeSnow() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const targetCount = Math.min(130, Math.max(55, Math.floor((width * height) / 11000)));
+      if (flakes.length === 0) {
+        for (let i = 0; i < targetCount; i++) {
+          flakes.push(createFlake(true));
+        }
+      } else if (flakes.length < targetCount) {
+        while (flakes.length < targetCount) flakes.push(createFlake(true));
+      } else if (flakes.length > targetCount) {
+        flakes.length = targetCount;
+      }
+    }
+
+    function createFlake(randomY) {
+      const depth = Math.random(); // 0: uzak, 1: yakın bokeh
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -12,
+        r: 1.4 + depth * 4.2,
+        speedY: 0.45 + depth * 1.45,
+        driftAmp: 0.25 + depth * 0.65,
+        phase: Math.random() * Math.PI * 2,
+        phaseSpeed: 0.008 + Math.random() * 0.015,
+        alpha: 0.35 + depth * 0.6
+      };
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.phase += f.phaseSpeed;
+        f.y += f.speedY;
+        f.x += Math.sin(f.phase) * f.driftAmp;
+
+        if (f.y > height + 12) {
+          flakes[i] = createFlake(false);
+          continue;
+        }
+        if (f.x > width + 12) f.x = -12;
+        if (f.x < -12) f.x = width + 12;
+
+        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${f.alpha})`);
+        grad.addColorStop(0.6, `rgba(232, 245, 255, ${f.alpha * 0.7})`);
+        grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+        ctx.beginPath();
+        ctx.fillStyle = grad;
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    resizeSnow();
+    window.addEventListener("resize", resizeSnow);
+    drawSnow();
+  </script>
+</body>
+</html>
